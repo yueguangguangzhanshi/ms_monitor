@@ -1,0 +1,16 @@
+Error in gzfile(file, "wb") : cannot open the connection
+Calls: save -> gzfile
+In addition: Warning message:
+In gzfile(file, "wb") :
+  cannot open compressed file '/home/saitoasuka/mnt/3970/ubibot.Rda', probable reason 'Host is down'
+Execution halted
+
+ *** caught segfault ***
+address 0x556a1d529293, cause 'memory not mapped'
+
+Traceback:
+ 1: Make.row.names(nmi, ri, ni, nrow)
+ 2: rbind(deparse.level, ...)
+ 3: rbind(result_df, temp_df)
+An irrecoverable exception occurred. R is aborting now ...
+Segmentation fault (core dumped)
