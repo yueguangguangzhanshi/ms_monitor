@@ -1,0 +1,66 @@
+---
+output: 
+  html_document:
+    toc: TRUE
+    toc_float: TRUE
+    theme: united
+    highlight: tango
+    number_sections: yes
+    fig_caption: yes
+    always_allow_html: yes
+classoption: "hyperref,"
+css: './css.css'
+title: "Time-series Quality Control Report"
+always_allow_html: yes
+---
+
+-----------------------------------------------
+
+```{r include = FALSE}
+
+	htmltools::tagList(highchart() %>%hc_add_series(data = abs(rnorm(5)), type = "column"))
+
+```
+
+```{r include = FALSE}
+
+	datatable(
+	
+		data.frame('a' = 1:4, 'b' = 1:4)
+	
+	)
+
+```
+
+```{r include = FALSE}
+
+	htmltools::tagList(plot_ly(x = rnorm(10), type = "histogram"))
+
+```
+
+```{r echo = FALSE, results = 'asis', warning = FALSE, message = FALSE}
+
+  # cat('# Time Series QC {.tabset .tabset-fade .tabset-pills}\n\n')
+  cat('# Time Series QC \n\n')
+  
+  temp<- lapply(hc_plot_type, function(j){
+    
+    cat(paste('##',j,'\n\n'))
+    
+    hc_plot_data2<-hc_plot_data[which(hc_plot_data$type==j),]
+    
+    lapply(seq_len(nrow(hc_plot_data2)), function(i) {
+			  
+		  cat(paste0('### ', hc_plot_data2$name[i]), ' \n\n')
+      
+		  print(htmltools::tagList(get(hc_plot_data2$hc[i])))
+			
+			print(htmltools::tagList(hc_plot_data2$explain[i]))
+			
+			cat(' \n\n')
+			
+  })
+    
+  }) %>% unlist %>% unname
+
+```
